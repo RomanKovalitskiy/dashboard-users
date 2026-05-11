@@ -15,7 +15,6 @@ export function UsersSearch({ value, onChange, placeholder }: UsersSearchProps) 
   const [prevValue, setPrevValue] = useState(value)
   const debounced = useDebouncedValue(local, 300)
 
-  // Sync external value into local input (handles URL state changes / resets).
   if (value !== prevValue) {
     setPrevValue(value)
     if (value !== debounced) {

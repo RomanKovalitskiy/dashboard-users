@@ -39,13 +39,6 @@ export function UsersListPage() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Users</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Browse, search and filter the directory. All parameters are reflected in the URL.
-        </p>
-      </div>
-
       <Card>
         <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
           <UsersSearch value={state.search} onChange={state.setSearch} />

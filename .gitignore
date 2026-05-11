@@ -35,13 +35,3 @@ Thumbs.db
 .env.local
 .env.*.local
 
-# test
-coverage
-.nyc_output
-playwright-report
-test-results
-.playwright
-
-# claude
-.claude/
-.playwright-mcp/

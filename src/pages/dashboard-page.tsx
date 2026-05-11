@@ -1,7 +1,5 @@
-import { Link } from 'react-router'
 import {
   AlertCircle,
-  ArrowRight,
   Building2,
   Globe2,
   Users as UsersIcon,
@@ -33,20 +31,6 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Quick overview of the user base. Numbers are computed from a sample of {sampleSize} users.
-          </p>
-        </div>
-        <Button asChild>
-          <Link to="/users">
-            Browse users <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
-      </div>
-
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Total users"

@@ -40,18 +40,8 @@ export function Header() {
             ))}
           </nav>
         </div>
-
-        <a
-          href="https://dummyjson.com/docs/users"
-          target="_blank"
-          rel="noreferrer"
-          className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline"
-        >
-          API docs
-        </a>
       </div>
 
-      {/* Mobile nav */}
       <nav className="flex items-center gap-1 border-t px-2 py-1 sm:hidden">
         {links.map(({ to, label, icon: Icon, end }) => (
           <NavLink
