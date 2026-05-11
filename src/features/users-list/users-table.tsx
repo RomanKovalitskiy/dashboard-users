@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import {
   flexRender,
   getCoreRowModel,
@@ -48,6 +48,8 @@ export function UsersTable({
   onSortChange,
   searchActive,
 }: UsersTableProps) {
+  const fromSearch = useLocation().search
+
   const columns = useMemo<ColumnDef<User>[]>(
     () => [
       {
@@ -58,6 +60,7 @@ export function UsersTable({
           return (
             <Link
               to={`/users/${u.id}`}
+              state={{ from: fromSearch }}
               className="group flex items-center gap-3"
             >
               <Avatar className="h-9 w-9">
@@ -108,7 +111,7 @@ export function UsersTable({
         cell: ({ row }) => <span className="text-sm">{row.original.address?.country ?? '—'}</span>,
       },
     ],
-    [],
+    [fromSearch],
   )
 
   const table = useReactTable({
@@ -137,7 +140,8 @@ export function UsersTable({
             <TableRow key={headerGroup.id} className="hover:bg-transparent">
               {headerGroup.headers.map((header) => {
                 const sortable = !!SORTABLE[header.column.id]
-                const isSorted = sortable && sortBy === SORTABLE[header.column.id]
+                const isSorted =
+                  sortable && !searchActive && sortBy === SORTABLE[header.column.id]
                 const SortIcon = !isSorted ? ArrowUpDown : order === 'asc' ? ArrowUp : ArrowDown
                 return (
                   <TableHead key={header.id}>

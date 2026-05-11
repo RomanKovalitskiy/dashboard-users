@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar'
 import { Badge } from '@/shared/ui/badge'
 import { Card } from '@/shared/ui/card'
@@ -12,6 +12,8 @@ interface UsersCardsProps {
 }
 
 export function UsersCards({ users, isLoading }: UsersCardsProps) {
+  const fromSearch = useLocation().search
+
   if (isLoading) {
     return (
       <div className="space-y-2">
@@ -39,7 +41,12 @@ export function UsersCards({ users, isLoading }: UsersCardsProps) {
   return (
     <div className="space-y-2">
       {users.map((u) => (
-        <Link key={u.id} to={`/users/${u.id}`} className="block">
+        <Link
+          key={u.id}
+          to={`/users/${u.id}`}
+          state={{ from: fromSearch }}
+          className="block"
+        >
           <Card className="p-3 transition-colors hover:bg-accent/40">
             <div className="flex items-center gap-3">
               <Avatar className="h-10 w-10">

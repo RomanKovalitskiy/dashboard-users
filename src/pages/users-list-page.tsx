@@ -56,6 +56,7 @@ export function UsersListPage() {
               onChange={state.setFilter}
               hasAnyParams={hasAnyParams}
               onReset={state.reset}
+              disabled={searchActive}
             />
           </div>
         </CardContent>

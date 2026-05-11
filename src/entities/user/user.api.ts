@@ -67,7 +67,7 @@ export async function fetchUserById(id: number): Promise<User> {
   return userSchema.parse(data)
 }
 
-export async function fetchAllUsersLite(limit = 100): Promise<UsersListResponse> {
+export async function fetchUsersForStats(limit = 100): Promise<UsersListResponse> {
   // NOTE: dummyjson `select` strips required fields and breaks our schema.
   // Fetching full records — 100 users is well under 200 kB.
   const data = await http<unknown>(`/users?limit=${limit}`)

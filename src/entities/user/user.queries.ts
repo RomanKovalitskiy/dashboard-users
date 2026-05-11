@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import {
-  fetchAllUsersLite,
   fetchUserById,
+  fetchUsersForStats,
   fetchUsersList,
   type UsersListParams,
 } from './user.api'
@@ -34,7 +34,7 @@ export function useUser(id: number) {
 export function useUsersStats() {
   return useQuery({
     queryKey: userKeys.stats(),
-    queryFn: () => fetchAllUsersLite(100),
+    queryFn: () => fetchUsersForStats(100),
     staleTime: 5 * 60_000,
   })
 }

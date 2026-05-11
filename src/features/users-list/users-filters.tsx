@@ -23,9 +23,14 @@ interface UsersFiltersProps {
   onChange: (key: UsersFilterKey | undefined, value: string) => void
   hasAnyParams: boolean
   onReset: () => void
+  /** dummyjson does not support filtering inside /users/search; we disable the filter UI. */
+  disabled?: boolean
 }
 
-function getOptionsForKey(key: UsersFilterKey | undefined, users: ReturnType<typeof useUsersStats>['data']): string[] {
+function getOptionsForKey(
+  key: UsersFilterKey | undefined,
+  users: ReturnType<typeof useUsersStats>['data'],
+): string[] {
   if (!key || !users) return []
   const values = new Set<string>()
   for (const u of users.users) {
@@ -45,9 +50,15 @@ export function UsersFilters({
   onChange,
   hasAnyParams,
   onReset,
+  disabled = false,
 }: UsersFiltersProps) {
   const stats = useUsersStats()
-  const valueOptions = useMemo(() => getOptionsForKey(filterKey, stats.data), [filterKey, stats.data])
+  const valueOptions = useMemo(
+    () => getOptionsForKey(filterKey, stats.data),
+    [filterKey, stats.data],
+  )
+
+  const disabledHint = disabled ? 'Disabled while a search is active' : undefined
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -57,9 +68,14 @@ export function UsersFilters({
           if (v === '__none__') onChange(undefined, '')
           else onChange(v as UsersFilterKey, '')
         }}
+        disabled={disabled}
       >
-        <SelectTrigger className="w-[160px]" aria-label="Filter field">
-          <SelectValue placeholder="Filter…" />
+        <SelectTrigger
+          className="w-[160px]"
+          aria-label="Filter field"
+          title={disabledHint}
+        >
+          <SelectValue placeholder={disabled ? 'Filter (off)' : 'Filter…'} />
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="__none__">No filter</SelectItem>
@@ -75,9 +91,13 @@ export function UsersFilters({
         <Select
           value={filterValue || '__none__'}
           onValueChange={(v) => onChange(filterKey, v === '__none__' ? '' : v)}
-          disabled={stats.isPending || valueOptions.length === 0}
+          disabled={disabled || stats.isPending || valueOptions.length === 0}
         >
-          <SelectTrigger className="w-[200px]" aria-label="Filter value">
+          <SelectTrigger
+            className="w-[200px]"
+            aria-label="Filter value"
+            title={disabledHint}
+          >
             <SelectValue
               placeholder={stats.isPending ? 'Loading…' : 'Select value…'}
             />

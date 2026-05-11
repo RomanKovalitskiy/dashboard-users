@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router'
 import { LayoutDashboard, Users } from 'lucide-react'
-import { ThemeToggle } from '@/features/theme-toggle/theme-toggle'
 import { cn } from '@/shared/lib/utils'
 
 const links = [
@@ -42,17 +41,14 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="https://dummyjson.com/docs/users"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline"
-          >
-            API docs
-          </a>
-          <ThemeToggle />
-        </div>
+        <a
+          href="https://dummyjson.com/docs/users"
+          target="_blank"
+          rel="noreferrer"
+          className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline"
+        >
+          API docs
+        </a>
       </div>
 
       {/* Mobile nav */}
